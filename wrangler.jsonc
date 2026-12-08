@@ -1,0 +1,10 @@
+{
+  // Cloudflare Worker `edgesoftwarelabs-com`, serving edgesoftwarelabs.com and www.edgesoftwarelabs.com
+  // as Worker custom domains (managed in the Cloudflare dashboard).
+  // No "routes" here on purpose: with no routes and "workers_dev": false, `wrangler deploy`
+  // leaves the existing custom domains alone and keeps the workers.dev address disabled.
+  "name": "edgesoftwarelabs-com",
+  "main": "worker/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false
+}
