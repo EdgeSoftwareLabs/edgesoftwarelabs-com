@@ -5,8 +5,10 @@ Live at https://edgesoftwarelabs.com and https://www.edgesoftwarelabs.com.
 
 ## Layout
 
-- `public/` : the site files. Edit these.
-  - `index.html` (page with inline CSS), `favicon.svg`, `spooky-boy-icon.webp`, `robots.txt`
+- `public/` : the site files. Edit these. Subfolders are served too, so
+  `public/spooky-boy/privacy.html` is available at `/spooky-boy/privacy.html`.
+  - `index.html` (page with inline CSS), `favicon.svg`, `spooky-boy-icon.webp`, `robots.txt`, `app-ads.txt`
+  - `spooky-boy/privacy.html`, `spooky-boy/support.html`
 - `worker/worker.js` : the Cloudflare Worker that serves the site. It has every file in
   `public/` embedded in it, so it is generated. Don't edit it by hand.
 - `scripts/build-worker.mjs` : regenerates `worker/worker.js` from `public/`
@@ -33,8 +35,9 @@ npx wrangler dev --local
 ```
 
 Then open the local address it prints (usually http://localhost:8787) and check the page on
-desktop and mobile widths. Check `/`, `/favicon.svg`, `/spooky-boy-icon.webp` and
-`/robots.txt`, and that an unknown path returns the page with a 404 status.
+desktop and mobile widths. Check `/`, `/favicon.svg`, `/spooky-boy-icon.webp`,
+`/robots.txt`, `/app-ads.txt` (200, `text/plain`), `/spooky-boy/privacy.html`, and
+`/spooky-boy/support.html`, and that an unknown path returns the page with a 404 status.
 
 Always test changes before deploying. Get the owner's OK on the tested result before deploying
 to the live site.
