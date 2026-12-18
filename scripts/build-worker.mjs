@@ -3,8 +3,8 @@
 //
 //   node scripts/build-worker.mjs          write worker/worker.js
 //   node scripts/build-worker.mjs --check  exit 1 if worker/worker.js is out of date
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
+import { join, dirname, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -26,7 +26,18 @@ const types = {
 };
 const binary = new Set([".webp", ".png", ".jpg", ".jpeg", ".ico"]);
 
-const files = readdirSync(publicDir).sort();
+// public/ may contain subfolders. public/spooky-boy/privacy.html is served at /spooky-boy/privacy.html.
+function listFiles(dir) {
+  const found = [];
+  for (const name of readdirSync(dir)) {
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) found.push(...listFiles(full));
+    else found.push(full);
+  }
+  return found;
+}
+
+const files = listFiles(publicDir).map((full) => relative(publicDir, full).split(sep).join("/"));
 // index.html first, then the rest alphabetically (matches the deployed Worker)
 files.sort((a, b) => (a === "index.html" ? -1 : b === "index.html" ? 1 : a.localeCompare(b)));
 
